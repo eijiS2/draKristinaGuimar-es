@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO_CLINICA: trocar pelo domínio real antes de publicar
+Sitemap: https://TODO_DOMINIO.com.br/sitemap.xml

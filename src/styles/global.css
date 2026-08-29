@@ -1,0 +1,144 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Compensa o header sticky ao navegar por âncora */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ink);
+    color: var(--color-text-on-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Nenhuma seção deve estourar a largura da viewport */
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    font-weight: 340;
+    letter-spacing: -0.02em;
+    /* Fraunces traz o eixo `opsz`: o navegador escala o contraste dos traços
+       conforme o tamanho — display grande fica alto-contraste, h5 pequeno
+       continua legível. Melhor do que fixar um opsz para todas as headlines. */
+    font-optical-sizing: auto;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  /* ---- Foco de teclado: anel bronze + contorno de contraste -----------
+     O bronze isolado atinge 5,2:1 sobre ink mas apenas 2,6:1 sobre
+     porcelain — abaixo dos 3:1 exigidos para indicadores não textuais.
+     O box-shadow externo escuro garante o contraste nas seções claras. */
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 3px;
+    box-shadow:
+      0 0 0 1px rgb(27 36 32 / 0.9),
+      0 0 0 6px rgb(176 141 87 / 0.22);
+    border-radius: var(--radius-sm);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: var(--color-regen);
+    color: var(--color-ink);
+  }
+
+  img,
+  svg,
+  iframe {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .u-eyebrow {
+    @apply font-body text-eyebrow font-medium uppercase tracking-eyebrow;
+  }
+
+  /* Container editorial padrão do site */
+  .u-shell {
+    @apply mx-auto w-full max-w-content px-md md:px-xl;
+  }
+
+  /* Sublinhado que cresce no hover, sem animar width (usa scaleX) */
+  .u-underline-grow {
+    position: relative;
+  }
+  .u-underline-grow::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--duration-micro) var(--ease-out-editorial);
+  }
+  .u-underline-grow:hover::after,
+  .u-underline-grow:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Alvo de toque mínimo de 44px sem inflar o layout visual */
+  .u-tap::before {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto 0;
+    transform: translateY(-50%);
+    min-height: var(--tap-target);
+  }
+}
+
+/* =========================================================================
+   REDUCED MOTION — fallback estático global.
+   Cada componente animado também expõe seu próprio estado estático.
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

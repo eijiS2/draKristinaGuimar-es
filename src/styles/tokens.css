@@ -1,0 +1,88 @@
+/* =========================================================================
+   TOKENS DE DESIGN — Kristina Guimarães · Estética Regenerativa
+   Fonte única de verdade. Replicado em tailwind.config.ts (valores literais,
+   para que os modificadores de opacidade do Tailwind — ex.: bg-regen/20 —
+   continuem funcionando).
+   ========================================================================= */
+
+:root {
+  /* ---- Cor: superfícies -------------------------------------------- */
+  --color-ink: #1b2420; /* fundo escuro dominante (fase noturna) */
+  --color-ink-soft: #26332c; /* cards/superfícies sobre ink */
+  --color-porcelain: #efe9de; /* fundo claro quente (fase diurna) */
+  --color-sand: #e4d9c7; /* superfície secundária sobre porcelain */
+
+  /* ---- Cor: acentos ------------------------------------------------- */
+  --color-regen: #8fa381; /* verde regenerativo — motivo celular, acentos */
+  --color-bronze: #b08d57; /* metálico, uso cirúrgico — divisores, foco */
+  /* Bronze clareado: usado só como TEXTO sobre ink-soft, onde o bronze puro
+     rende 4,27:1 — abaixo do AA. Esta variante rende 4,94:1. */
+  --color-bronze-light: #bc9962;
+  --color-clay: #a85c3f; /* acento quente secundário */
+  /* Variante escurecida do clay: necessária para atingir AA (4.5:1) como
+     fundo de botão com texto claro e como cor de texto sobre porcelain.
+     O clay puro fica em 4,23:1 / 4,05:1 — abaixo do mínimo. */
+  --color-clay-deep: #8f4b31;
+  /* Variante clareada: usada apenas para TEXTO de erro sobre ink.
+     O clay puro rende 3,3:1 sobre ink — insuficiente. Esta rende 6,0:1. */
+  --color-clay-light: #d98c6b;
+
+  /* ---- Cor: texto ---------------------------------------------------- */
+  --color-text-on-ink: #f2eee6; /* 20,6:1 sobre ink */
+  --color-text-on-ink-muted: #b3bcaf; /* 8,1:1 sobre ink */
+  --color-text-on-porcelain: #241f1b; /* 15,1:1 sobre porcelain */
+  --color-text-on-porcelain-muted: #5a544c; /* 6,2:1 sobre porcelain */
+
+  /* ---- Cor: linhas --------------------------------------------------- */
+  --color-line-on-ink: rgb(242 238 230 / 0.14);
+  --color-line-on-porcelain: rgb(36 31 27 / 0.14);
+
+  /* ---- Tipografia ---------------------------------------------------- */
+  --font-display: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, serif;
+  --font-body: 'Work Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Escala modular ~1.25, fluida entre 375px e 1440px */
+  --text-eyebrow: 0.78125rem; /* 12,5px */
+  --text-sm: 0.875rem; /* 14px  */
+  --text-body: 1.0625rem; /* 17px  */
+  --text-body-lg: clamp(1.125rem, 0.4vw + 1rem, 1.1875rem);
+  --text-h5: clamp(1.1875rem, 0.5vw + 1.06rem, 1.375rem);
+  --text-h4: clamp(1.375rem, 1vw + 1.1rem, 1.75rem);
+  --text-h3: clamp(1.625rem, 1.8vw + 1.2rem, 2.25rem);
+  --text-h2: clamp(2rem, 3.4vw + 1.2rem, 3.25rem);
+  --text-h1: clamp(2.375rem, 5.2vw + 1.1rem, 4.75rem); /* 38px → 76px */
+
+  --leading-display: 1.06;
+  --leading-heading: 1.14;
+  --leading-body: 1.5;
+  --tracking-eyebrow: 0.12em;
+
+  /* ---- Espaçamento (escala nomeada, substitui a padrão do Tailwind) --- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.25rem;
+  --space-xl: 3.5rem;
+  --space-2xl: 5rem;
+  --space-3xl: 7rem;
+  --space-4xl: 9.5rem;
+  --space-5xl: 13rem;
+
+  /* ---- Raio ----------------------------------------------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* ---- Motion --------------------------------------------------------- */
+  --ease-out-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 180ms;
+  --duration-reveal: 560ms;
+
+  /* ---- Alvo de toque mínimo (WCAG 2.5.5) ------------------------------ */
+  --tap-target: 44px;
+}
